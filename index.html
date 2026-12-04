@@ -452,3 +452,35 @@ footer{padding:30px 15px;text-align:center;border-top:1px solid #ffffff12;color:
     <p>You make ordinary days feel like something worth remembering. Never underestimate how special you are to me. ❤️</p>
    </div>
    <div clas
+
+    // ===== BOOT SEQUENCE =====
+const bootLines=[
+ ">> Starting private love system...",
+ ">> Loading memories and beautiful moments...",
+ ">> Checking heart connection...",
+ ">> Connection established: OMShIVA <3 KAVITA",
+ ">> Preparing a special birthday experience...",
+ ">> Encryption: LOVE FOREVER",
+ ">> System ready. Waiting for its owner..."
+];
+
+let line=0;
+
+function bootSequence(){
+ if(line<bootLines.length){
+  document.getElementById("bootText").innerHTML+=bootLines[line]+"<br>";
+  document.getElementById("progress").style.width=
+  ((line+1)/bootLines.length*100)+"%";
+  line++;
+  setTimeout(bootSequence,430);
+ }else{
+  setTimeout(()=>{
+   document.getElementById("boot").classList.add("hidden");
+   document.getElementById("access").classList.remove("hidden");
+  },650);
+ }
+}
+bootSequence();
+</script>
+</body>
+ </html>
