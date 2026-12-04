@@ -7,480 +7,875 @@
 <meta name="theme-color" content="#05050b">
 <title>PROJECT KAVITA.exe | A Love Beyond Code</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 
 <style>
 :root{
- --bg:#05050b;
- --panel:#0c0c18;
- --green:#00ff9c;
- --pink:#ff3cac;
- --purple:#9d4edd;
- --white:#f5f0ff;
- --muted:#9290a7;
- --gold:#ffd98a;
+  --bg:#05050b;
+  --panel:#0d0d19;
+  --green:#00ff9c;
+  --pink:#ff3cac;
+  --purple:#a855f7;
+  --gold:#ffd98a;
+  --white:#f5f0ff;
+  --muted:#aaa6bb;
 }
-*{margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
- background:var(--bg);
- color:var(--white);
- font-family:'Rajdhani',sans-serif;
- overflow-x:hidden;
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Rajdhani',sans-serif;
+  overflow-x:hidden;
 }
 body:before{
- content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
- background:radial-gradient(circle at 15% 15%,#39104c55,transparent 35%),
- radial-gradient(circle at 85% 75%,#003f3750,transparent 35%);
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 15% 15%,#47105b40,transparent 35%),
+    radial-gradient(circle at 85% 80%,#003d3440,transparent 35%);
 }
-#matrix{position:fixed;inset:0;width:100%;height:100%;opacity:.16;z-index:0;pointer-events:none}
+#matrix{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  opacity:.17;
+  pointer-events:none;
+}
 .scanlines{
- position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.12;
- background:repeating-linear-gradient(transparent 0px,transparent 3px,#ffffff12 4px);
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:10;
+  opacity:.08;
+  background:repeating-linear-gradient(
+    transparent 0px,
+    transparent 3px,
+    #ffffff 4px
+  );
 }
-section,header,footer,nav{position:relative;z-index:2}
+#main{position:relative;z-index:2}
+.container{width:min(1100px,90%);margin:auto}
+section{position:relative;z-index:2;padding:90px 0}
 a{color:inherit;text-decoration:none}
-button,input{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-.orbit{font-family:'Orbitron',sans-serif}
-.mono{font-family:monospace;color:var(--green)}
+button{font-family:inherit;cursor:pointer}
 .gradient{
- background:linear-gradient(90deg,var(--green),#9bffe0,var(--pink));
- -webkit-background-clip:text;background-clip:text;color:transparent;
+  background:linear-gradient(90deg,var(--green),#d7fff0,var(--pink));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
 }
-.glow{ text-shadow:0 0 12px #ff3cac80,0 0 30px #9d4edd60}
-.container{width:min(1120px,90%);margin:auto}
-.section{padding:100px 0}
-.section-label{
- font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:4px;
- color:var(--green);margin-bottom:17px;
+.orbit{font-family:'Orbitron',sans-serif}
+.label{
+  color:var(--green);
+  font:11px 'Orbitron',sans-serif;
+  letter-spacing:3px;
+  margin-bottom:18px;
 }
-.section-title{
- font-family:'Playfair Display',serif;font-size:clamp(34px,6vw,58px);
- line-height:1.15;margin-bottom:20px;
+.heading{
+  font:600 clamp(34px,6vw,58px)/1.2 'Playfair Display',serif;
+  margin-bottom:20px;
 }
-.section-desc{color:#b9b5c9;font-size:19px;max-width:700px;line-height:1.7}
+.description{
+  color:var(--muted);
+  font-size:19px;
+  line-height:1.75;
+  max-width:720px;
+}
 .center{text-align:center}
-.center .section-desc{margin:0 auto}
-.neon-line{height:1px;width:100%;background:linear-gradient(90deg,transparent,var(--pink),var(--green),transparent);opacity:.5}
+.center .description{margin:auto}
+.line{
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--pink),var(--green),transparent);
+  opacity:.5;
+}
+.neon-btn,.pink-btn{
+  padding:14px 23px;
+  border-radius:7px;
+  font:600 11px 'Orbitron',sans-serif;
+  letter-spacing:1.5px;
+  transition:.3s;
+}
+.neon-btn{
+  color:var(--green);
+  background:#00ff9c12;
+  border:1px solid var(--green);
+}
+.neon-btn:hover{
+  background:var(--green);
+  color:#020907;
+  box-shadow:0 0 25px #00ff9c70;
+}
+.pink-btn{
+  color:#ffb5df;
+  background:#ff3cac17;
+  border:1px solid var(--pink);
+}
+.pink-btn:hover{
+  background:var(--pink);
+  color:white;
+  box-shadow:0 0 25px #ff3cac70;
+}
 
 /* BOOT SCREEN */
 #boot{
- position:fixed;inset:0;background:#030308;z-index:100;
- display:flex;align-items:center;justify-content:center;padding:25px;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:#030308;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:25px;
 }
-.boot-box{width:min(620px,100%)}
-.boot-title{font:700 clamp(24px,5vw,42px) 'Orbitron';color:var(--green);margin-bottom:25px}
-.terminal{
- background:#070b0d;border:1px solid #00ff9c50;border-radius:12px;
- padding:25px;box-shadow:0 0 40px #00ff9c12;
- font:14px/2 monospace;color:#b5ffd9;min-height:190px;
+.boot-inner{width:min(620px,100%)}
+.boot-title{
+  color:var(--green);
+  font:800 clamp(24px,5vw,42px) 'Orbitron',sans-serif;
+  margin-bottom:25px;
+  text-shadow:0 0 20px #00ff9c60;
 }
-.boot-progress{height:5px;background:#18251f;margin-top:22px;border-radius:10px;overflow:hidden}
-.boot-progress div{height:100%;width:0;background:var(--green);box-shadow:0 0 15px var(--green);transition:width .2s}
-.boot-small{color:#777;font:10px monospace;margin-top:15px;letter-spacing:2px}
+.boot-terminal{
+  background:#070b0d;
+  border:1px solid #00ff9c55;
+  border-radius:12px;
+  padding:22px;
+  min-height:200px;
+  font:13px/2 monospace;
+  color:#b5ffd9;
+  box-shadow:0 0 40px #00ff9c12;
+}
+.boot-progress{
+  height:5px;
+  background:#17231e;
+  margin-top:20px;
+  border-radius:20px;
+  overflow:hidden;
+}
+#bootBar{
+  width:0%;
+  height:100%;
+  background:var(--green);
+  box-shadow:0 0 15px var(--green);
+  transition:width .3s;
+}
+.boot-foot{
+  margin-top:15px;
+  font:10px monospace;
+  letter-spacing:2px;
+  color:#777;
+}
+.blink{animation:blink .8s infinite}
+@keyframes blink{50%{opacity:0}}
 
-/* ACCESS */
+/* ACCESS SCREEN */
 #access{
- position:fixed;inset:0;z-index:90;background:#05050bf5;
- display:flex;align-items:center;justify-content:center;padding:22px;
+  position:fixed;
+  inset:0;
+  z-index:90;
+  background:#05050bf5;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
 }
 .access-card{
- width:min(480px,100%);padding:38px 28px;text-align:center;
- background:linear-gradient(145deg,#11111f,#080810);
- border:1px solid #9d4edd70;border-radius:18px;
- box-shadow:0 0 60px #9d4edd20;
+  width:min(470px,100%);
+  background:linear-gradient(145deg,#141020,#080811);
+  border:1px solid #a855f770;
+  border-radius:17px;
+  padding:38px 28px;
+  text-align:center;
+  box-shadow:0 0 60px #a855f720;
 }
-.lock-icon{font-size:48px;margin-bottom:18px;filter:drop-shadow(0 0 15px #ff3cac)}
-.access-card h1{font:700 24px 'Orbitron';margin-bottom:12px}
-.access-card p{color:var(--muted);font-size:17px;margin-bottom:22px}
+.lock-icon{
+  font-size:48px;
+  margin-bottom:18px;
+  filter:drop-shadow(0 0 15px #ff3cac);
+}
+.access-card h2{
+  font:700 22px 'Orbitron',sans-serif;
+  margin-bottom:15px;
+}
+.access-card p{
+  color:var(--muted);
+  font-size:17px;
+  margin:12px 0;
+}
 .access-card input{
- width:100%;background:#05050b;border:1px solid #00ff9c70;
- color:var(--green);padding:15px;border-radius:8px;text-align:center;
- outline:none;font:16px monospace;letter-spacing:3px;
+  width:100%;
+  background:#05050b;
+  color:var(--green);
+  border:1px solid #00ff9c80;
+  border-radius:8px;
+  padding:15px;
+  text-align:center;
+  outline:none;
+  font:15px monospace;
+  letter-spacing:3px;
+  margin-top:15px;
 }
-.neon-btn{
- border:1px solid var(--green);background:#00ff9c12;color:var(--green);
- padding:13px 23px;border-radius:7px;font:600 12px 'Orbitron';
- letter-spacing:2px;transition:.3s;
+.access-card button{width:100%;margin-top:15px}
+#error{
+  color:#ff5b83;
+  min-height:20px;
+  margin-top:12px;
 }
-.neon-btn:hover{background:var(--green);color:#020907;box-shadow:0 0 25px #00ff9c70}
-.access-card .neon-btn{width:100%;margin-top:15px}
-#error{color:#ff5b83;margin-top:12px;font-size:14px;min-height:20px}
-.access-foot{font:10px monospace;color:#646477;margin-top:25px;letter-spacing:2px}
+.access-foot{
+  font:10px monospace;
+  color:#666;
+  letter-spacing:2px;
+  margin-top:22px;
+}
 
-/* NAV */
+/* NAVIGATION */
 nav{
- position:sticky;top:0;z-index:20;background:#05050be8;
- backdrop-filter:blur(15px);border-bottom:1px solid #ffffff12;
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:#05050beF;
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid #ffffff15;
 }
-.nav-inner{width:min(1200px,92%);margin:auto;display:flex;justify-content:space-between;align-items:center;padding:16px 0}
-.logo{font:700 15px 'Orbitron';color:var(--green);letter-spacing:1px}
-.nav-links{display:flex;gap:22px;align-items:center}
-.nav-links a{font-size:15px;color:#bcb8ca;transition:.2s}
+.nav-inner{
+  width:min(1200px,92%);
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 0;
+}
+.logo{
+  color:var(--green);
+  font:700 15px 'Orbitron',sans-serif;
+}
+.nav-links{display:flex;gap:22px}
+.nav-links a{color:#bbb7ca;font-size:15px}
 .nav-links a:hover{color:var(--pink)}
-.menu-btn{display:none;background:none;border:0;color:white;font-size:25px}
+.menu-btn{
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:25px;
+}
 
 /* HERO */
 .hero{
- min-height:92vh;display:flex;align-items:center;text-align:center;
- padding:90px 0 75px;overflow:hidden;
+  min-height:90vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:90px 0;
 }
-.hero-inner{width:min(900px,92%);margin:auto}
+.hero-inner{width:min(900px,92%)}
 .eyebrow{
- display:inline-block;border:1px solid #00ff9c55;border-radius:30px;
- padding:9px 16px;color:var(--green);font:11px monospace;letter-spacing:2px;
- margin-bottom:30px;background:#00ff9c09;
+  display:inline-block;
+  padding:10px 16px;
+  border:1px solid #00ff9c55;
+  border-radius:30px;
+  color:var(--green);
+  font:10px monospace;
+  letter-spacing:2px;
+  margin-bottom:30px;
+  background:#00ff9c09;
 }
-.hero h1{font:800 clamp(43px,10vw,105px)/1.05 'Orbitron';letter-spacing:-4px}
-.hero h2{font:italic clamp(23px,4vw,39px) 'Playfair Display';color:#f3c7e6;margin:22px 0}
-.hero p{max-width:650px;margin:0 auto;color:#aaa7bb;font-size:20px;line-height:1.7}
-.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:35px}
-.pink-btn{
- border:1px solid var(--pink);background:#ff3cac18;color:#ff9bd4;
- padding:14px 24px;border-radius:7px;font:600 12px 'Orbitron';letter-spacing:1px;
- transition:.3s;
+.hero h1{
+  font:800 clamp(43px,10vw,100px)/1.1 'Orbitron',sans-serif;
+  letter-spacing:-3px;
 }
-.pink-btn:hover{background:var(--pink);color:white;box-shadow:0 0 25px #ff3cac70}
-.hero-bottom{margin-top:70px;color:#777;font:10px monospace;letter-spacing:3px}
-.pulse{animation:pulse 2s infinite}
-@keyframes pulse{50%{opacity:.4;text-shadow:0 0 15px var(--green)}}
+.hero h2{
+  color:#f6c5e4;
+  font:italic clamp(23px,4vw,39px) 'Playfair Display',serif;
+  margin:20px 0;
+}
+.hero p{
+  max-width:680px;
+  margin:auto;
+  font-size:20px;
+  line-height:1.7;
+  color:#b2adbf;
+}
+.hero-actions{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:35px;
+}
+.hero-bottom{
+  margin-top:65px;
+  color:#777;
+  font:10px monospace;
+  letter-spacing:3px;
+}
 
 /* STATUS */
-.status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:40px}
-.status-card{
- background:#0b0b16;border:1px solid #ffffff13;padding:22px;border-radius:12px;
+.status-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:40px;
 }
-.status-card small{color:#89869b;font:10px monospace;letter-spacing:2px}
-.status-card strong{display:block;font:600 18px 'Orbitron';margin-top:12px;color:var(--green)}
+.status-card{
+  padding:25px;
+  border:1px solid #ffffff15;
+  border-radius:12px;
+  background:#0c0c18;
+}
+.status-card small{
+  color:#999;
+  font:10px monospace;
+  letter-spacing:2px;
+}
+.status-card strong{
+  display:block;
+  margin-top:13px;
+  color:var(--green);
+  font:600 17px 'Orbitron',sans-serif;
+}
 .status-card:nth-child(2) strong{color:var(--pink)}
 .status-card:nth-child(3) strong{color:var(--gold)}
 
 /* TERMINAL */
 .terminal-window{
- max-width:850px;margin:40px auto 0;border:1px solid #00ff9c45;
- border-radius:12px;overflow:hidden;background:#070b0c;
- box-shadow:0 0 40px #00ff9c0b;
+  max-width:850px;
+  margin:40px auto 0;
+  border:1px solid #00ff9c55;
+  border-radius:12px;
+  overflow:hidden;
+  background:#070b0c;
+  box-shadow:0 0 40px #00ff9c10;
 }
-.terminal-head{background:#121520;padding:13px 18px;display:flex;align-items:center;gap:8px}
+.terminal-head{
+  background:#151520;
+  padding:14px 18px;
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
 .dot{width:9px;height:9px;border-radius:50%;background:#ff5d6c}
-.dot:nth-child(2){background:#ffd166}.dot:nth-child(3){background:#00d68f}
-.terminal-head span{margin-left:auto;color:#7b8291;font:10px monospace}
-.terminal-body{padding:25px;font:14px/2 monospace;color:#b5ffd9;min-height:190px}
-.typing{color:var(--green)}
-.cursor{display:inline-block;width:8px;height:15px;background:var(--green);vertical-align:middle;animation:blink .7s infinite}
-@keyframes blink{50%{opacity:0}}
+.dot:nth-child(2){background:#ffd166}
+.dot:nth-child(3){background:#00d68f}
+.terminal-head span{
+  margin-left:auto;
+  color:#888;
+  font:10px monospace;
+}
+.terminal-body{
+  min-height:220px;
+  padding:23px;
+  color:#b5ffd9;
+  font:14px/2 monospace;
+  overflow-wrap:anywhere;
+}
+.terminal-line{color:var(--green)}
 
 /* STORY */
-.story-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:45px}
-.story-card{
- padding:30px;border:1px solid #ffffff14;background:linear-gradient(145deg,#11111e,#090912);
- border-radius:14px;transition:.35s;position:relative;overflow:hidden;
+.story-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+  margin-top:45px;
 }
-.story-card:hover{transform:translateY(-6px);border-color:#ff3cac70;box-shadow:0 15px 45px #ff3cac0d}
-.story-card .number{font:12px monospace;color:var(--green);letter-spacing:2px}
-.story-card h3{font:600 25px 'Playfair Display';margin:18px 0 12px;color:#f6d9ee}
-.story-card p{font-size:18px;line-height:1.7;color:#aaa7bb}
-.story-card .symbol{font-size:28px;margin-top:18px}
+.story-card{
+  padding:30px;
+  border:1px solid #ffffff15;
+  background:linear-gradient(145deg,#141321,#090912);
+  border-radius:14px;
+  transition:.3s;
+}
+.story-card:hover{
+  transform:translateY(-6px);
+  border-color:#ff3cac80;
+  box-shadow:0 15px 40px #ff3cac12;
+}
+.story-number{
+  color:var(--green);
+  font:11px monospace;
+  letter-spacing:2px;
+}
+.story-card h3{
+  color:#f6d9ee;
+  font:600 25px 'Playfair Display',serif;
+  margin:17px 0 12px;
+}
+.story-card p{
+  color:#b4afc1;
+  font-size:18px;
+  line-height:1.7;
+}
+.story-icon{font-size:29px;margin-top:18px}
 
 /* HEART */
-.heart-section{text-align:center;padding:90px 0}
+.heart-section{text-align:center;padding:85px 0}
 .big-heart{
- font-size:95px;display:inline-block;
- filter:drop-shadow(0 0 22px #ff3cac90);
- animation:heartbeat 1.5s infinite;
+  display:inline-block;
+  font-size:90px;
+  filter:drop-shadow(0 0 20px #ff3cac90);
+  animation:heartbeat 1.5s infinite;
 }
-@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+@keyframes heartbeat{
+  0%,100%{transform:scale(1)}
+  15%{transform:scale(1.15)}
+  30%{transform:scale(1)}
+  45%{transform:scale(1.1)}
+}
 
 /* COUNTDOWN */
-.countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;max-width:650px;margin:40px auto}
+.countdown-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  max-width:650px;
+  margin:40px auto;
+}
 .time-box{
- background:#0d0d18;border:1px solid #9d4edd65;border-radius:12px;padding:22px 8px;
- box-shadow:inset 0 0 20px #9d4edd0a;
+  background:#0d0d19;
+  border:1px solid #a855f770;
+  border-radius:12px;
+  padding:22px 5px;
 }
-.time-box strong{display:block;font:700 clamp(26px,5vw,42px) 'Orbitron';color:var(--pink)}
-.time-box span{font:10px monospace;letter-spacing:2px;color:#9995ab}
-.birthday-note{color:#c6b4d6;font:italic 22px 'Playfair Display';text-align:center}
+.time-box strong{
+  display:block;
+  color:var(--pink);
+  font:700 clamp(25px,5vw,42px) 'Orbitron',sans-serif;
+}
+.time-box span{
+  color:#999;
+  font:10px monospace;
+  letter-spacing:2px;
+}
+.birthday-note{
+  color:#e7c9e4;
+  font:italic 22px 'Playfair Display',serif;
+}
 
-/* MESSAGE CARDS */
-.message-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:42px}
-.message-card{
- min-height:185px;padding:24px;border-radius:12px;border:1px solid #ffffff18;
- background:#0c0c17;display:flex;flex-direction:column;justify-content:center;
- text-align:center;cursor:pointer;transition:.3s;
+/* SECRETS */
+.message-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-top:40px;
 }
-.message-card:hover{border-color:var(--green);transform:translateY(-5px);box-shadow:0 0 25px #00ff9c10}
-.message-card .lock{font-size:32px;margin-bottom:15px}
-.message-card h3{font:600 17px 'Orbitron';color:#e5d7ee}
-.message-card p{display:none;color:#c7c1d5;font-size:17px;line-height:1.6;margin-top:14px}
+.message-card{
+  background:#0d0d18;
+  border:1px solid #ffffff18;
+  border-radius:12px;
+  min-height:180px;
+  padding:25px;
+  text-align:center;
+  cursor:pointer;
+  transition:.3s;
+}
+.message-card:hover{
+  border-color:var(--green);
+  transform:translateY(-5px);
+}
+.message-lock{font-size:31px;margin-bottom:15px}
+.message-card h3{
+  font:600 15px 'Orbitron',sans-serif;
+  color:#e8d8ef;
+}
+.message-card p{
+  display:none;
+  color:#c7c1d5;
+  font-size:17px;
+  line-height:1.65;
+  margin-top:15px;
+}
 .message-card.open p{display:block}
-.message-card.open .lock{display:none}
+.message-card.open .message-lock{display:none}
 
 /* LETTER */
-.letter-wrap{max-width:820px;margin:42px auto 0}
 .letter{
- padding:clamp(25px,5vw,55px);background:linear-gradient(145deg,#151020,#0a0a13);
- border:1px solid #ff3cac55;border-radius:15px;position:relative;
- box-shadow:0 0 50px #ff3cac0b;
+  max-width:820px;
+  margin:42px auto 0;
+  padding:clamp(25px,5vw,55px);
+  background:linear-gradient(145deg,#171020,#0a0a13);
+  border:1px solid #ff3cac60;
+  border-radius:15px;
+  box-shadow:0 0 50px #ff3cac0c;
 }
-.letter:before{content:"CONFIDENTIAL // FROM OM";position:absolute;top:15px;right:18px;color:#ff70bd;font:9px monospace;letter-spacing:2px}
-.letter h3{font:italic 30px 'Playfair Display';color:#f7c5e3;margin:20px 0}
-.letter p{font-size:19px;line-height:1.9;color:#c7c1d2;margin:15px 0}
-.signature{font:italic 25px 'Playfair Display';color:var(--gold);margin-top:25px}
+.letter-tag{
+  color:var(--pink);
+  font:10px monospace;
+  letter-spacing:2px;
+}
+.letter h3{
+  color:#f7c5e3;
+  font:italic 30px 'Playfair Display',serif;
+  margin:25px 0;
+}
+.letter p{
+  color:#c9c2d3;
+  font-size:19px;
+  line-height:1.9;
+  margin:16px 0;
+}
+.signature{
+  color:var(--gold);
+  font:italic 25px 'Playfair Display',serif;
+  margin-top:30px;
+}
 
 /* PROMISES */
-.promise-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:40px}
-.promise{
- padding:22px;border-left:2px solid var(--green);background:#0d0d17;
- font-size:18px;color:#d1cbdc;line-height:1.6;
+.promise-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+  margin-top:40px;
 }
-.promise b{color:var(--pink);display:block;margin-bottom:6px;font:600 13px 'Orbitron'}
+.promise{
+  padding:23px;
+  background:#0d0d18;
+  border-left:2px solid var(--green);
+  color:#c9c4d4;
+  font-size:18px;
+  line-height:1.65;
+}
+.promise b{
+  display:block;
+  color:var(--pink);
+  font:600 12px 'Orbitron',sans-serif;
+  margin-bottom:8px;
+}
 
 /* GIFT */
-.gift-area{text-align:center;padding:70px 0}
+.gift-area{text-align:center}
 .gift{
- width:125px;height:110px;margin:30px auto;position:relative;cursor:pointer;
- animation:float 3s infinite ease-in-out;
+  position:relative;
+  width:125px;
+  height:110px;
+  margin:40px auto 25px;
+  cursor:pointer;
+  animation:float 3s infinite ease-in-out;
 }
 @keyframes float{50%{transform:translateY(-12px)}}
-.gift-box{position:absolute;bottom:0;width:125px;height:80px;background:linear-gradient(120deg,#9d4edd,#ff3cac);border-radius:5px}
-.gift-lid{position:absolute;top:17px;left:-8px;width:141px;height:22px;background:#ff80c5;border-radius:4px;z-index:2;transition:.5s}
-.gift-ribbon{position:absolute;top:17px;left:51px;width:23px;height:80px;background:#ffd98a;z-index:3}
-.gift-bow{position:absolute;top:-2px;left:42px;width:40px;height:25px;border:8px solid #ffd98a;border-radius:50%;z-index:4}
-.gift.open .gift-lid{transform:translate(-15px,-55px) rotate(-25deg)}
-.gift-message{max-width:620px;margin:20px auto;padding:25px;background:#111020;border:1px solid #ff3cac65;border-radius:12px;display:none}
-.gift-message.show{display:block;animation:appear .7s}
-@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
-.gift-message p{font:italic 22px/1.7 'Playfair Display';color:#f7cce6}
+.gift-box{
+  position:absolute;
+  bottom:0;
+  width:125px;
+  height:80px;
+  background:linear-gradient(120deg,#a855f7,#ff3cac);
+  border-radius:5px;
+}
+.gift-lid{
+  position:absolute;
+  top:17px;
+  left:-8px;
+  width:141px;
+  height:22px;
+  background:#ff80c5;
+  border-radius:4px;
+  z-index:2;
+  transition:.5s;
+}
+.gift-ribbon{
+  position:absolute;
+  top:17px;
+  left:51px;
+  width:23px;
+  height:80px;
+  background:var(--gold);
+  z-index:3;
+}
+.gift-bow{
+  position:absolute;
+  top:-2px;
+  left:42px;
+  width:40px;
+  height:25px;
+  border:8px solid var(--gold);
+  border-radius:50%;
+  z-index:4;
+}
+.gift.open .gift-lid{
+  transform:translate(-15px,-55px) rotate(-25deg);
+}
+.gift-message{
+  display:none;
+  max-width:620px;
+  margin:25px auto;
+  padding:25px;
+  border:1px solid #ff3cac70;
+  background:#111020;
+  border-radius:12px;
+}
+.gift-message.show{display:block;animation:fadeUp .7s}
+.gift-message p{
+  color:#f4cce6;
+  font:italic 22px/1.7 'Playfair Display',serif;
+}
 
 /* FINAL */
-.final-section{text-align:center;padding:110px 0 100px}
-.final-section h2{font:700 clamp(35px,7vw,68px) 'Orbitron';margin:20px 0}
-.final-section p{max-width:700px;margin:0 auto;color:#bbb5c9;font-size:20px;line-height:1.8}
-.final-message{margin:35px auto 0;font:italic clamp(23px,4vw,35px)/1.5 'Playfair Display';color:#ffb8df}
-footer{padding:30px 15px;text-align:center;border-top:1px solid #ffffff12;color:#77748b;font:10px monospace;letter-spacing:2px}
-#celebration{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
-.floating-heart{position:absolute;bottom:-30px;animation:rise 5s linear forwards;font-size:20px}
-@keyframes rise{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
-.reveal{opacity:0;transform:translateY(25px);transition:.8s}
+.final-section{text-align:center;padding:110px 0}
+.final-section h2{
+  font:700 clamp(35px,7vw,68px) 'Orbitron',sans-serif;
+  margin:22px 0;
+}
+.final-section p{
+  max-width:700px;
+  margin:auto;
+  color:#bdb6cc;
+  font-size:20px;
+  line-height:1.8;
+}
+.final-message{
+  margin:35px auto;
+  color:#ffb8df;
+  font:italic clamp(22px,4vw,34px)/1.5 'Playfair Display',serif;
+}
+footer{
+  position:relative;
+  z-index:2;
+  padding:30px 15px;
+  text-align:center;
+  border-top:1px solid #ffffff15;
+  color:#77748b;
+  font:10px/2 monospace;
+  letter-spacing:2px;
+}
+
+/* CELEBRATION */
+#celebration{
+  position:fixed;
+  inset:0;
+  z-index:60;
+  pointer-events:none;
+  overflow:hidden;
+}
+.floating{
+  position:absolute;
+  bottom:-40px;
+  animation:rise 5s linear forwards;
+}
+@keyframes rise{
+  to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+.reveal{
+  opacity:0;
+  transform:translateY(25px);
+  transition:.8s;
+}
 .reveal.visible{opacity:1;transform:none}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
 
 @media(max-width:700px){
- .nav-links{display:none;position:absolute;top:58px;left:0;width:100%;background:#090911;padding:20px;flex-direction:column;border-bottom:1px solid #ffffff20}
- .nav-links.show{display:flex}
- .menu-btn{display:block}
- .hero h1{letter-spacing:-2px}
- .status-grid{grid-template-columns:1fr}
- .story-grid,.promise-grid{grid-template-columns:1fr}
- .message-grid{grid-template-columns:1fr}
- .countdown-grid{gap:7px}
- .time-box{padding:17px 3px}
- .time-box span{font-size:8px;letter-spacing:1px}
- .section{padding:75px 0}
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:57px;
+    left:0;
+    width:100%;
+    padding:22px;
+    background:#090911;
+    flex-direction:column;
+    border-bottom:1px solid #ffffff20;
+  }
+  .nav-links.show{display:flex}
+  .menu-btn{display:block}
+  .hero h1{letter-spacing:-2px}
+  .status-grid,.story-grid,.promise-grid,.message-grid{grid-template-columns:1fr}
+  .countdown-grid{gap:7px}
+  .time-box{padding:17px 3px}
+  .time-box span{font-size:8px;letter-spacing:1px}
+  section{padding:70px 0}
 }
 </style>
 </head>
 
 <body>
+
 <canvas id="matrix"></canvas>
 <div class="scanlines"></div>
 <div id="celebration"></div>
 
-<!-- BOOT ANIMATION -->
+<!-- BOOT SCREEN -->
 <div id="boot">
- <div class="boot-box">
-  <div class="boot-title">PROJECT KAVITA<span class="pulse">_</span></div>
-  <div class="terminal" id="bootText"></div>
-  <div class="boot-progress"><div id="progress"></div></div>
-  <div class="boot-small">PRIVATE SYSTEM // INITIALIZING A SPECIAL EXPERIENCE</div>
- </div>
+  <div class="boot-inner">
+    <div class="boot-title">PROJECT KAVITA<span class="blink">_</span></div>
+    <div class="boot-terminal" id="bootText">
+      <span style="color:#00ff9c">SYSTEM INITIALIZATION</span><br>
+    </div>
+    <div class="boot-progress"><div id="bootBar"></div></div>
+    <div class="boot-foot">PRIVATE SYSTEM // PREPARING A SPECIAL EXPERIENCE</div>
+  </div>
 </div>
 
 <!-- PASSWORD SCREEN -->
-<div id="access" class="hidden">
- <div class="access-card">
-  <div class="lock-icon">🔐</div>
-  <h1>RESTRICTED ACCESS</h1>
-  <p>A very special world has been created for one person only.</p>
-  <p class="mono">IDENTITY: KAVITA</p>
-  <input id="password" type="password" placeholder="ENTER SECRET PASSWORD">
-  <button class="neon-btn" onclick="unlock()">UNLOCK MY WORLD ❤️</button>
-  <div id="error"></div>
-  <div class="access-foot">ACCESS IS RESERVED FOR KAVITA ONLY</div>
- </div>
+<div id="access">
+  <div class="access-card">
+    <div class="lock-icon">🔐</div>
+    <h2>RESTRICTED ACCESS</h2>
+    <p>A special world has been created for one person only.</p>
+    <p style="color:#00ff9c;font-family:monospace">IDENTITY: KAVITA</p>
+    <input id="password" type="password" placeholder="ENTER SECRET PASSWORD">
+    <button class="neon-btn" onclick="unlock()">UNLOCK MY WORLD ❤️</button>
+    <div id="error"></div>
+    <div class="access-foot">ACCESS RESERVED FOR KAVITA ONLY</div>
+  </div>
 </div>
 
 <!-- MAIN WEBSITE -->
-<div id="main" class="hidden">
+<div id="main" style="display:none">
 
 <nav>
- <div class="nav-inner">
-  <div class="logo">KAVITA<span style="color:#ff3cac">.exe</span></div>
-  <button class="menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('show')">☰</button>
-  <div class="nav-links">
-   <a href="#home">Home</a>
-   <a href="#story">Our Story</a>
-   <a href="#countdown">Countdown</a>
-   <a href="#messages">Secrets</a>
-   <a href="#letter">My Letter</a>
+  <div class="nav-inner">
+    <div class="logo">KAVITA<span style="color:#ff3cac">.exe</span></div>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#home" onclick="closeMenu()">Home</a>
+      <a href="#story" onclick="closeMenu()">Our Story</a>
+      <a href="#countdown" onclick="closeMenu()">Countdown</a>
+      <a href="#messages" onclick="closeMenu()">Secrets</a>
+      <a href="#letter" onclick="closeMenu()">My Letter</a>
+    </div>
   </div>
- </div>
 </nav>
 
 <header class="hero" id="home">
- <div class="hero-inner">
-  <div class="eyebrow">✦ PRIVATE LOVE NETWORK // CONNECTION ESTABLISHED ✦</div>
-  <h1 class="gradient">KAVITA</h1>
-  <h2 class="glow">My Favourite Person. My Forever.</h2>
-  <p>
-   In a world full of billions of people, my heart found its favourite human.
-   This is not just a website. This is a little universe built with love,
-   memories, dreams and everything I sometimes struggle to put into words.
-  </p>
-  <div class="hero-actions">
-   <a class="neon-btn" href="#story">ENTER OUR STORY</a>
-   <a class="pink-btn" href="#letter">OPEN MY HEART ❤️</a>
+  <div class="hero-inner">
+    <div class="eyebrow">✦ PRIVATE LOVE NETWORK // CONNECTION ESTABLISHED ✦</div>
+    <h1 class="gradient">KAVITA</h1>
+    <h2>My Favourite Person. My Forever.</h2>
+    <p>
+      In a universe full of billions of people, my heart found its favourite human.
+      This is not just a website. It is a little universe built with love,
+      memories, dreams and everything I sometimes struggle to put into words.
+    </p>
+    <div class="hero-actions">
+      <a class="neon-btn" href="#story">ENTER OUR STORY</a>
+      <a class="pink-btn" href="#letter">OPEN MY HEART ❤️</a>
+    </div>
+    <div class="hero-bottom">SYSTEM MESSAGE: YOU ARE MY HOME.</div>
   </div>
-  <div class="hero-bottom pulse">SYSTEM MESSAGE: YOU ARE MY HOME.</div>
- </div>
 </header>
 
-<div class="neon-line"></div>
+<div class="line"></div>
 
-<section class="section">
- <div class="container center">
-  <div class="section-label">SYSTEM OVERVIEW // 001</div>
-  <h2 class="section-title">One Heart. <span class="gradient">One Forever.</span></h2>
-  <p class="section-desc">Some things cannot be measured in numbers. But if love had a system, you would be its most important process.</p>
-  <div class="status-grid">
-   <div class="status-card"><small>HEART STATUS</small><strong>CONNECTED ♥</strong></div>
-   <div class="status-card"><small>LOVE LEVEL</small><strong>INFINITE ∞</strong></div>
-   <div class="status-card"><small>COMMITMENT</small><strong>FOREVER</strong></div>
+<section>
+  <div class="container center">
+    <div class="label">SYSTEM OVERVIEW // 001</div>
+    <h2 class="heading">One Heart. <span class="gradient">One Forever.</span></h2>
+    <p class="description">
+      Some things cannot be measured in numbers. But if love had a system,
+      you would be its most important process.
+    </p>
+    <div class="status-grid">
+      <div class="status-card">
+        <small>HEART STATUS</small>
+        <strong>CONNECTED ♥</strong>
+      </div>
+      <div class="status-card">
+        <small>LOVE LEVEL</small>
+        <strong>INFINITE ∞</strong>
+      </div>
+      <div class="status-card">
+        <small>COMMITMENT</small>
+        <strong>FOREVER</strong>
+      </div>
+    </div>
   </div>
- </div>
 </section>
 
-<section class="section" id="terminal">
- <div class="container">
-  <div class="center">
-   <div class="section-label">LIVE TERMINAL // 002</div>
-   <h2 class="section-title">A message from <span class="gradient">my heart</span></h2>
-   <p class="section-desc">Every line of code has a purpose. Every word here has you behind it.</p>
+<section>
+  <div class="container">
+    <div class="center">
+      <div class="label">LIVE TERMINAL // 002</div>
+      <h2 class="heading">A message from <span class="gradient">my heart.</span></h2>
+      <p class="description">
+        Every line of code has a purpose. Every word here has you behind it.
+      </p>
+    </div>
+    <div class="terminal-window">
+      <div class="terminal-head">
+        <i class="dot"></i><i class="dot"></i><i class="dot"></i>
+        <span>love_terminal.sh</span>
+      </div>
+      <div class="terminal-body">
+        <div style="color:#00ff9c">omshiva@heart:~$ run forever.sh</div>
+        <div id="liveTerminal"></div>
+      </div>
+    </div>
   </div>
-  <div class="terminal-window">
-   <div class="terminal-head">
-    <i class="dot"></i><i class="dot"></i><i class="dot"></i>
-    <span>love_terminal.sh</span>
-   </div>
-   <div class="terminal-body">
-    <div class="mono">omshiva@heart:~$ run forever.sh</div>
-    <div id="liveTerminal" class="typing"></div><span class="cursor"></span>
-   </div>
-  </div>
- </div>
 </section>
 
-<section class="section" id="story">
- <div class="container">
-  <div class="section-label">MEMORY DATABASE // 003</div>
-  <h2 class="section-title">Our story is my <span class="gradient">favourite story.</span></h2>
-  <p class="section-desc">Not every beautiful story needs a perfect beginning. What matters is the person you want beside you through every chapter.</p>
-  <div class="story-grid">
-   <div class="story-card reveal">
-    <div class="number">CHAPTER_01 // THE BEGINNING</div>
-    <h3>The unexpected beautiful</h3>
-    <p>Some people enter our lives quietly and somehow become the loudest, most beautiful part of our hearts. You became that person for me.</p>
-    <div class="symbol">✨</div>
-   </div>
-   <div class="story-card reveal">
-    <div class="number">CHAPTER_02 // THE FEELING</div>
-    <h3>More than words</h3>
-    <p>With you, even ordinary moments feel special. A simple conversation, a little laughter, or just knowing you are there means more than you realise.</p>
-    <div class="symbol">💗</div>
-   </div>
-   <div class="story-card reveal">
-    <div class="number">CHAPTER_03 // THE PROMISE</div>
-    <h3>Choosing you</h3>
-    <p>Love is not only about beautiful days. It is about understanding each other, standing together, learning together and choosing each other again.</p>
-    <div class="symbol">🤝</div>
-   </div>
-   <div class="story-card reveal">
-    <div class="number">CHAPTER_04 // FOREVER</div>
-    <h3>Our next chapters</h3>
-    <p>I do not know exactly what tomorrow holds. But I know I want to face its surprises, challenges and happiness with you beside me.</p>
-    <div class="symbol">♾️</div>
-   </div>
+<section id="story">
+  <div class="container">
+    <div class="label">MEMORY DATABASE // 003</div>
+    <h2 class="heading">Our story is my <span class="gradient">favourite story.</span></h2>
+    <p class="description">
+      Not every beautiful story needs a perfect beginning.
+      What matters is the person you want beside you through every chapter.
+    </p>
+    <div class="story-grid">
+      <div class="story-card reveal">
+        <div class="story-number">CHAPTER_01 // THE BEGINNING</div>
+        <h3>The Unexpected Beautiful</h3>
+        <p>
+          Some people enter our lives quietly and somehow become the most
+          beautiful part of our hearts. You became that person for me.
+        </p>
+        <div class="story-icon">✨</div>
+      </div>
+      <div class="story-card reveal">
+        <div class="story-number">CHAPTER_02 // THE FEELING</div>
+        <h3>More Than Words</h3>
+        <p>
+          With you, even ordinary moments feel special. A simple conversation,
+          a little laughter, or just knowing you are there means so much.
+        </p>
+        <div class="story-icon">💗</div>
+      </div>
+      <div class="story-card reveal">
+        <div class="story-number">CHAPTER_03 // THE PROMISE</div>
+        <h3>Choosing You</h3>
+        <p>
+          Love is not only about beautiful days. It is about understanding,
+          growing together and choosing each other through every season.
+        </p>
+        <div class="story-icon">🤝</div>
+      </div>
+      <div class="story-card reveal">
+        <div class="story-number">CHAPTER_04 // FOREVER</div>
+        <h3>Our Next Chapters</h3>
+        <p>
+          I do not know exactly what tomorrow holds. But I know I want to face
+          its surprises, challenges and happiness with you beside me.
+        </p>
+        <div class="story-icon">♾️</div>
+      </div>
+    </div>
   </div>
- </div>
 </section>
 
 <section class="heart-section">
- <div class="container">
-  <div class="big-heart">❤️</div>
-  <h2 class="section-title">You are not just in my life.</h2>
-  <p class="section-desc center">You are woven into the little things that make my life meaningful.</p>
- </div>
+  <div class="container">
+    <div class="big-heart">❤️</div>
+    <h2 class="heading">You are not just in my life.</h2>
+    <p class="description">
+      You are woven into the little things that make my life meaningful.
+    </p>
+  </div>
 </section>
 
-<section class="section" id="countdown">
- <div class="container center">
-  <div class="section-label">SPECIAL EVENT // 005</div>
-  <h2 class="section-title">Countdown to <span class="gradient">your day.</span></h2>
-  <p class="section-desc">The world gets another reason to celebrate on December 23. My favourite person was born.</p>
-  <div class="countdown-grid">
-   <div class="time-box"><strong id="days">00</strong><span>DAYS</span></div>
-   <div class="time-box"><strong id="hours">00</strong><span>HOURS</span></div>
-   <div class="time-box"><strong id="minutes">00</strong><span>MINUTES</span></div>
-   <div class="time-box"><strong id="seconds">00</strong><span>SECONDS</span></div>
-  </div>
-  <div class="birthday-note">23 December 2026 — A day written in my heart. 🎂</div>
- </div>
-</section>
-
-<section class="section" id="messages">
- <div class="container">
-  <div class="center">
-   <div class="section-label">ENCRYPTED HEART FILES // 006</div>
-   <h2 class="section-title">Unlock my <span class="gradient">little secrets.</span></h2>
-   <p class="section-desc">Six little messages. Each one holds something I want you to remember.</p>
-  </div>
-  <div class="message-grid">
-   <div class="message-card" onclick="this.classList.toggle('open')">
-    <div class="lock">🔒</div><h3>SECRET_01</h3>
-    <p>You make ordinary days feel like something worth remembering. Never underestimate how special you are to me. ❤️</p>
-   </div>
-   <div clas
-
-    // ===== BOOT SEQUENCE =====
-const bootLines=[
- ">> Starting private love system...",
- ">> Loading memories and beautiful moments...",
- ">> Checking heart connection...",
- ">> Connection established: OMShIVA <3 KAVITA",
- ">> Preparing a special birthday experience...",
- ">> Encryption: LOVE FOREVER",
- ">> System ready. Waiting for its owner..."
-];
-
-let line=0;
-
-function bootSequence(){
- if(line<bootLines.length){
-  document.getElementById("bootText").innerHTML+=bootLines[line]+"<br>";
-  document.getElementById("progress").style.width=
-  ((line+1)/bootLines.length*100)+"%";
-  line++;
-  setTimeout(bootSequence,430);
- }else{
-  setTimeout(()=>{
-   document.getElementById("boot").classList.add("hidden");
-   document.getElementById("access").classList.remove("hidden");
-  },650);
- }
-}
-bootSequence();
-</script>
-</body>
- </html>
+<section id="countdown">
+  <div class="container center">
+    <div class="label">SPECIAL EVENT // 005</div>
+    <h2 class="heading">Countdown to <span class="gradient">your day.</span></h2>
+    <p class="description">
+      The world gets another reason to celebrate on December 23.
+      My favourite person was born.
+    </p>
+    <div class="countdown-grid">
+      <div cla
